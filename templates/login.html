@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockVista | Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell">
+      <section class="auth-brand glass-panel">
+        <div class="brand-pill">Smart Stock Workspace</div>
+        <h1>Read the market, spot winners, and track rising stocks beautifully.</h1>
+        <p>
+          StockVista helps you view company performance, portfolio movement, and stock insights
+          through a modern dashboard built for daily analysis.
+        </p>
+
+        <div class="hero-chart glass-panel">
+          <svg viewBox="0 0 520 260" class="hero-chart-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.02" />
+              </linearGradient>
+              <linearGradient id="lineStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#60a5fa" />
+                <stop offset="50%" stop-color="#8b5cf6" />
+                <stop offset="100%" stop-color="#22c55e" />
+              </linearGradient>
+            </defs>
+            <g opacity="0.18">
+              <line x1="20" y1="40" x2="500" y2="40" />
+              <line x1="20" y1="90" x2="500" y2="90" />
+              <line x1="20" y1="140" x2="500" y2="140" />
+              <line x1="20" y1="190" x2="500" y2="190" />
+              <line x1="20" y1="240" x2="500" y2="240" />
+            </g>
+            <path d="M20 220 L85 205 L145 188 L205 176 L270 150 L335 118 L395 96 L455 60 L500 38 L500 240 L20 240 Z" fill="url(#areaFill)" />
+            <path d="M20 220 L85 205 L145 188 L205 176 L270 150 L335 118 L395 96 L455 60 L500 38" fill="none" stroke="url(#lineStroke)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="455" cy="60" r="8" fill="#22c55e" />
+            <circle cx="500" cy="38" r="9" fill="#22c55e" />
+          </svg>
+          <div class="hero-chart-caption">
+            <span>Rising trend snapshot</span>
+            <strong>15 tracked companies with stored SQL data</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-form-wrap glass-panel">
+        <div class="auth-header">
+          <span class="brand-pill brand-pill-small">StockVista</span>
+          <h2>User Login</h2>
+          <p>Enter your user ID and password to continue to the dashboard.</p>
+        </div>
+
+        <section class="auth-card">
+          <div class="auth-card-head">
+            <h3>User Login</h3>
+            <p>Use your existing account credentials to sign in.</p>
+          </div>
+
+          <form method="post" action="{{ url_for('login') }}" class="auth-form">
+            <label class="field">
+              <span>User ID</span>
+              <input type="text" name="username" placeholder="Enter user ID" required />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input type="password" name="password" placeholder="Enter password" required />
+            </label>
+
+            <button type="submit" class="primary-button">Login</button>
+            <p id="loginMessage" class="form-message" aria-live="polite">{{ error or '' }}</p>
+          </form>
+
+          <div class="auth-link-row">
+            <span>New here?</span>
+            <a class="auth-link" href="{{ url_for('register') }}">Create Account</a>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

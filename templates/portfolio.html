@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockVista | Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body data-page="portfolio">
+    <div class="app-layout">
+      {% include 'partials/sidebar.html' %}
+
+      <div class="main-panel">
+        <header class="topbar glass-panel">
+          <div>
+            <p class="eyebrow">Portfolio overview</p>
+            <h1>User holdings</h1>
+            <p class="topbar-subtext">Source: {{ source }} | Updated: {{ updated_at }}</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="secondary-button" type="button">Toggle Theme</button>
+          </div>
+        </header>
+
+        <main class="content-grid">
+          {% if error %}
+          <section class="alert-banner glass-panel">
+            Using fallback dataset because the API request failed: {{ error }}
+          </section>
+          {% endif %}
+
+          <section class="stats-grid portfolio-stats">
+            <article class="metric-card gradient-blue">
+              <p>Total Value</p>
+              <h3>{{ portfolio.total_value }}</h3>
+              <span>Current portfolio value</span>
+            </article>
+            <article class="metric-card gradient-green">
+              <p>Profit / Loss</p>
+              <h3>{{ portfolio.profit_loss }}</h3>
+              <span>Based on previous close</span>
+            </article>
+          </section>
+
+          <section class="panel-grid">
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Holdings</p>
+                  <h2>Portfolio table</h2>
+                </div>
+                <span class="tag neutral">Session / Mock</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="stock-table">
+                  <thead>
+                    <tr>
+                      <th>Stock</th>
+                      <th>Qty</th>
+                      <th>Price</th>
+                      <th>Value</th>
+                      <th>P/L</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for row in portfolio.holdings %}
+                    <tr>
+                      <td>{{ row.name }}</td>
+                      <td>{{ row.quantity }}</td>
+                      <td>{{ row.price }}</td>
+                      <td>{{ row.current_value }}</td>
+                      <td class="{{ 'positive-text' if row.profit_loss >= 0 else 'negative-text' }}">{{ row.profit_loss }}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Allocation</p>
+                  <h2>Portfolio pie chart</h2>
+                </div>
+              </div>
+              <canvas id="portfolioChart" width="760" height="320"></canvas>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script>window.stockVistaPortfolio = {{ portfolio | tojson }};</script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

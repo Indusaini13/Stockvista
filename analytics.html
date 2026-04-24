@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockVista | Analytics</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="analytics">
+    <div class="app-layout">
+      <aside class="sidebar glass-panel">
+        <div class="sidebar-brand">
+          <div class="brand-mark">SV</div>
+          <div>
+            <h2>StockVista</h2>
+            <p>Market Admin</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="./index.html" class="nav-link">
+            <span class="nav-icon">DB</span>
+            Dashboard
+          </a>
+          <a href="./users.html" class="nav-link">
+            <span class="nav-icon">ST</span>
+            Stocks
+          </a>
+          <a href="./analytics.html" class="nav-link active">
+            <span class="nav-icon">AN</span>
+            Analytics
+          </a>
+          <a href="./settings.html" class="nav-link">
+            <span class="nav-icon">SE</span>
+            Settings
+          </a>
+          <button class="nav-link nav-button" id="logoutButton" type="button">
+            <span class="nav-icon">LO</span>
+            Logout
+          </button>
+        </nav>
+      </aside>
+
+      <div class="main-panel">
+        <header class="topbar glass-panel">
+          <div>
+            <p class="eyebrow">Visual insights</p>
+            <h1>Custom canvas charts</h1>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="secondary-button" type="button">
+              Toggle Theme
+            </button>
+          </div>
+        </header>
+
+        <main class="content-grid">
+          <section class="chart-grid">
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Bar chart</p>
+                  <h2>Stock price comparison</h2>
+                </div>
+              </div>
+              <canvas id="barChart" width="760" height="320"></canvas>
+            </article>
+
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Line chart</p>
+                  <h2>Simulated trend line</h2>
+                </div>
+              </div>
+              <canvas id="lineChart" width="760" height="320"></canvas>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

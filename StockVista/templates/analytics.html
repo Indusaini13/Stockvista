@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockVista | Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body data-page="analytics">
+    <div class="app-layout">
+      {% include 'partials/sidebar.html' %}
+
+      <div class="main-panel">
+        <header class="topbar glass-panel">
+          <div>
+            <p class="eyebrow">Visual insights</p>
+            <h1>Custom market analytics</h1>
+            <p class="topbar-subtext">Source: {{ source }} | Updated: {{ updated_at }}</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="secondary-button" type="button">Toggle Theme</button>
+          </div>
+        </header>
+
+        <main class="content-grid">
+          {% if error %}
+          <section class="alert-banner glass-panel">
+            Using fallback dataset because the API request failed: {{ error }}
+          </section>
+          {% endif %}
+
+          <section class="chart-grid">
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Bar chart</p>
+                  <h2>Stock price comparison</h2>
+                </div>
+              </div>
+              <canvas id="comparisonChart" width="760" height="320"></canvas>
+            </article>
+
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Line chart</p>
+                  <h2>Time-series stock performance</h2>
+                </div>
+              </div>
+              <canvas id="timeSeriesChart" width="760" height="320"></canvas>
+            </article>
+          </section>
+
+          <section class="panel-grid">
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Top gainers</p>
+                  <h2>Best performers</h2>
+                </div>
+              </div>
+              <div class="insight-list">
+                {% for stock in analytics.top_gainers %}
+                <div class="insight-item">
+                  <span>{{ stock.name }}</span>
+                  <strong>{{ stock.growth_percent }}%</strong>
+                </div>
+                {% endfor %}
+              </div>
+            </article>
+
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Top losers</p>
+                  <h2>Weak performers</h2>
+                </div>
+              </div>
+              <div class="insight-list">
+                {% for stock in analytics.top_losers %}
+                <div class="insight-item">
+                  <span>{{ stock.name }}</span>
+                  <strong>{{ stock.growth_percent }}%</strong>
+                </div>
+                {% endfor %}
+              </div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script>window.stockVistaAnalytics = {{ analytics | tojson }};</script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

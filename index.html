@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockVista | Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="app-layout">
+      <aside class="sidebar glass-panel">
+        <div class="sidebar-brand">
+          <div class="brand-mark">SV</div>
+          <div>
+            <h2>StockVista</h2>
+            <p>Market Admin</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="./index.html" class="nav-link active">
+            <span class="nav-icon">DB</span>
+            Dashboard
+          </a>
+          <a href="./users.html" class="nav-link">
+            <span class="nav-icon">ST</span>
+            Stocks
+          </a>
+          <a href="./analytics.html" class="nav-link">
+            <span class="nav-icon">AN</span>
+            Analytics
+          </a>
+          <a href="./settings.html" class="nav-link">
+            <span class="nav-icon">SE</span>
+            Settings
+          </a>
+          <button class="nav-link nav-button" id="logoutButton" type="button">
+            <span class="nav-icon">LO</span>
+            Logout
+          </button>
+        </nav>
+      </aside>
+
+      <div class="main-panel">
+        <header class="topbar glass-panel">
+          <div>
+            <p class="eyebrow">Market overview</p>
+            <h1>Stock market dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="secondary-button" type="button">
+              Toggle Theme
+            </button>
+            <div class="profile-chip">Admin</div>
+          </div>
+        </header>
+
+        <main class="content-grid">
+          <section class="stats-grid">
+            <article class="metric-card gradient-purple">
+              <p>Total Stocks</p>
+              <h3 id="totalStocks">0</h3>
+              <span>Listed in watchlist</span>
+            </article>
+            <article class="metric-card gradient-blue">
+              <p>Market Value</p>
+              <h3 id="marketValue">0</h3>
+              <span>Combined portfolio value</span>
+            </article>
+            <article class="metric-card gradient-green">
+              <p>Growth %</p>
+              <h3 id="growthValue">0%</h3>
+              <span>Average stock performance</span>
+            </article>
+            <article class="metric-card gradient-orange">
+              <p>Active Users</p>
+              <h3>1,284</h3>
+              <span>Analysts in workspace</span>
+            </article>
+          </section>
+
+          <section class="panel-grid">
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Performance</p>
+                  <h2>Today&apos;s spotlight</h2>
+                </div>
+                <span class="tag positive">Bullish</span>
+              </div>
+              <div class="insight-list">
+                <div class="insight-item">
+                  <span>Best mover</span>
+                  <strong id="bestStock">Loading...</strong>
+                </div>
+                <div class="insight-item">
+                  <span>Average price</span>
+                  <strong id="averagePrice">Loading...</strong>
+                </div>
+                <div class="insight-item">
+                  <span>Market sentiment</span>
+                  <strong>Positive momentum</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Activity</p>
+                  <h2>Quick summary</h2>
+                </div>
+              </div>
+              <ul class="activity-list">
+                <li>Watchlist refreshed from local market dataset.</li>
+                <li>Analytics page includes custom bar and line charts.</li>
+                <li>Theme preferences and login state are stored locally.</li>
+                <li>Stock table data is fetched dynamically from <code>data.json</code>.</li>
+              </ul>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<aside class="sidebar glass-panel">
+  <div class="sidebar-brand">
+    <div class="brand-mark">SV</div>
+    <div>
+      <h2>StockVista</h2>
+      <p>{{ session.get('username', 'Guest') }}</p>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="{{ url_for('dashboard') }}" class="nav-link {{ 'active' if current_page == 'dashboard' else '' }}">
+      <span class="nav-icon">DB</span>
+      Dashboard
+    </a>
+    <a href="{{ url_for('portfolio') }}" class="nav-link {{ 'active' if current_page == 'portfolio' else '' }}">
+      <span class="nav-icon">PF</span>
+      Portfolio
+    </a>
+    <a href="{{ url_for('analytics') }}" class="nav-link {{ 'active' if current_page == 'analytics' else '' }}">
+      <span class="nav-icon">AN</span>
+      Analytics
+    </a>
+    <a href="{{ url_for('settings') }}" class="nav-link {{ 'active' if current_page == 'settings' else '' }}">
+      <span class="nav-icon">SE</span>
+      Settings
+    </a>
+    <a href="{{ url_for('logout') }}" class="nav-link">
+      <span class="nav-icon">LO</span>
+      Logout
+    </a>
+  </nav>
+</aside>

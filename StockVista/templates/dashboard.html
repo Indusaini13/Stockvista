@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockVista | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body data-page="dashboard">
+    <div class="app-layout">
+      {% include 'partials/sidebar.html' %}
+
+      <div class="main-panel">
+        <header class="topbar glass-panel">
+          <div>
+            <p class="eyebrow">Market overview</p>
+            <h1>Stock market dashboard</h1>
+            <p class="topbar-subtext">Source: {{ summary.source }} | Updated: {{ summary.updated_at }}</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="secondary-button" type="button">Toggle Theme</button>
+            <div class="profile-chip">{{ username[:1] | upper }}</div>
+          </div>
+        </header>
+
+        <main class="content-grid">
+          <section class="stats-grid">
+            <article class="metric-card gradient-purple">
+              <p>Total Stocks</p>
+              <h3>{{ summary.total_stocks }}</h3>
+              <span>Companies in the SQL watchlist</span>
+            </article>
+            <article class="metric-card gradient-blue">
+              <p>Market Value</p>
+              <h3>{{ summary.market_value }}</h3>
+              <span>Combined stock benchmark value</span>
+            </article>
+            <article class="metric-card gradient-green">
+              <p>Growth %</p>
+              <h3>{{ summary.growth_percent }}%</h3>
+              <span>Average movement across tracked stocks</span>
+            </article>
+            <article class="metric-card gradient-orange">
+              <p>Active Users</p>
+              <h3>{{ summary.active_users }}</h3>
+              <span>Analysts currently using the workspace</span>
+            </article>
+          </section>
+
+          <section class="glass-panel section-card">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Live analyzer</p>
+                <h2>Select records and analyze instantly</h2>
+                <p class="topbar-subtext">Totals use one unit of each selected stock and compare current price against previous close.</p>
+              </div>
+              <span class="tag neutral" id="selectionCounter">{{ selected_symbols | length }} selected</span>
+            </div>
+
+            <div class="live-analyzer-layout">
+              <div class="table-wrap">
+                <table class="stock-table live-stock-table">
+                  <thead>
+                    <tr>
+                      <th>Select</th>
+                      <th>Stock</th>
+                      <th>Price</th>
+                      <th>Prev Close</th>
+                      <th>Growth %</th>
+                      <th>Signal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for stock in stocks %}
+                    <tr>
+                      <td>
+                        <input
+                          class="stock-selector"
+                          type="checkbox"
+                          value="{{ stock.symbol }}"
+                          {% if stock.symbol in selected_symbols %}checked{% endif %}
+                          aria-label="Select {{ stock.name }}"
+                        />
+                      </td>
+                      <td>
+                        <strong>{{ stock.name }}</strong>
+                        <div class="table-subtext">{{ stock.symbol }}</div>
+                      </td>
+                      <td>{{ stock.price }}</td>
+                      <td>{{ stock.previous_close }}</td>
+                      <td class="{{ 'positive-text' if stock.growth_percent >= 0 else 'negative-text' }}">
+                        {{ stock.growth_percent }}%
+                      </td>
+                      <td>
+                        <span class="tag {{ 'positive' if stock.signal == 'BUY' else 'neutral' }}">{{ stock.signal }}</span>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="live-analysis-panel">
+                <div class="analyzer-metrics">
+                  <article class="mini-metric">
+                    <span>Selected Records</span>
+                    <strong id="selectedCount">0</strong>
+                  </article>
+                  <article class="mini-metric">
+                    <span>Investment</span>
+                    <strong id="investmentValue">0.00</strong>
+                  </article>
+                  <article class="mini-metric">
+                    <span>Total Revenue</span>
+                    <strong id="revenueValue">0.00</strong>
+                  </article>
+                  <article class="mini-metric">
+                    <span>Profit / Loss</span>
+                    <strong id="profitLossValue">0.00</strong>
+                  </article>
+                </div>
+
+                <div class="insight-item analyzer-highlight">
+                  <span>Top Pick</span>
+                  <strong id="topPickValue">Select records to begin</strong>
+                </div>
+                <div class="insight-item analyzer-highlight">
+                  <span>Average Growth</span>
+                  <strong id="averageGrowthValue">0.00%</strong>
+                </div>
+
+                <button id="analyzeSelectionButton" class="primary-button" type="button">
+                  Analyze Selected Records
+                </button>
+
+                <article class="glass-panel analyzer-chart-card">
+                  <div class="section-title analyzer-chart-title">
+                    <div>
+                      <p class="eyebrow">Selected graph</p>
+                      <h2>Selected records chart</h2>
+                    </div>
+                  </div>
+                  <canvas id="liveAnalysisChart" width="760" height="280"></canvas>
+                </article>
+
+                <div class="table-wrap analyzer-results-wrap">
+                  <table class="stock-table">
+                    <thead>
+                      <tr>
+                        <th>Selected Stock</th>
+                        <th>Price</th>
+                        <th>P/L</th>
+                      </tr>
+                    </thead>
+                    <tbody id="analysisResultsBody">
+                      <tr>
+                        <td colspan="3">Choose stocks from the table to see the live analysis.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-grid">
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Summary</p>
+                  <h2>Market highlights</h2>
+                </div>
+                <span class="tag positive">{{ summary.best_performing_stock.signal }}</span>
+              </div>
+              <div class="summary-points">
+                <div class="summary-point">
+                  <span class="summary-dot"></span>
+                  <p><strong>{{ summary.best_performing_stock.name }}</strong> is the best performing stock with {{ summary.best_performing_stock.growth_percent }}% growth.</p>
+                </div>
+                <div class="summary-point">
+                  <span class="summary-dot"></span>
+                  <p><strong>{{ summary.highest_stock.name }}</strong> currently has the highest price at {{ summary.highest_stock.price }}.</p>
+                </div>
+                <div class="summary-point">
+                  <span class="summary-dot"></span>
+                  <p><strong>{{ summary.lowest_stock.name }}</strong> is the lowest priced stock, useful for low-entry analysis.</p>
+                </div>
+                <div class="summary-point">
+                  <span class="summary-dot"></span>
+                  <p>The watchlist average price is <strong>{{ summary.average_price }}</strong> across {{ summary.total_stocks }} companies.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Stock points</p>
+                  <h2>What this watchlist tells you</h2>
+                </div>
+              </div>
+              <ul class="activity-list">
+                <li>Large-cap leaders like RELIANCE, TCS, and HDFCBANK help compare heavyweight market behavior.</li>
+                <li>Banking stocks such as ICICIBANK, AXISBANK, KOTAKBANK, and SBIN reveal sector strength quickly.</li>
+                <li>Consumer and pharma stocks add balance, giving a broader market picture beyond IT and finance.</li>
+                <li>The expanded 15-company list makes analytics and portfolio tracking more realistic and useful.</li>
+              </ul>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script>window.stockVistaStocks = {{ stocks | tojson }};</script>
+    <script>window.stockVistaInitialAnalysis = {{ saved_analysis | tojson }};</script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

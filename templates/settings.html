@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockVista | Settings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body data-page="settings">
+    <div class="app-layout">
+      {% include 'partials/sidebar.html' %}
+
+      <div class="main-panel">
+        <header class="topbar glass-panel">
+          <div>
+            <p class="eyebrow">Workspace controls</p>
+            <h1>Settings</h1>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="secondary-button" type="button">Toggle Theme</button>
+          </div>
+        </header>
+
+        <main class="content-grid">
+          <section class="panel-grid settings-grid">
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Appearance</p>
+                  <h2>Theme preference</h2>
+                </div>
+              </div>
+              <div class="settings-block">
+                <p>Switch between the premium dark theme and a clean light theme.</p>
+                <button id="settingsThemeToggle" class="primary-button" type="button">Change Theme</button>
+              </div>
+            </article>
+
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Profile</p>
+                  <h2>User account</h2>
+                </div>
+              </div>
+              <div class="profile-card">
+                <div class="avatar-circle">{{ profile.username[:1] | upper }}</div>
+                <div>
+                  <h3>{{ profile.username }}</h3>
+                  <p>{{ profile.role }}</p>
+                </div>
+              </div>
+              <div class="profile-info">
+                <div class="insight-item">
+                  <span>Email</span>
+                  <strong>{{ profile.email }}</strong>
+                </div>
+                <div class="insight-item">
+                  <span>Workspace</span>
+                  <strong>Global Equities Desk</strong>
+                </div>
+                <div class="insight-item">
+                  <span>Status</span>
+                  <strong>Online</strong>
+                </div>
+              </div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
+

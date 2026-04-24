@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockVista | Settings</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="settings">
+    <div class="app-layout">
+      <aside class="sidebar glass-panel">
+        <div class="sidebar-brand">
+          <div class="brand-mark">SV</div>
+          <div>
+            <h2>StockVista</h2>
+            <p>Market Admin</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="./index.html" class="nav-link">
+            <span class="nav-icon">DB</span>
+            Dashboard
+          </a>
+          <a href="./users.html" class="nav-link">
+            <span class="nav-icon">ST</span>
+            Stocks
+          </a>
+          <a href="./analytics.html" class="nav-link">
+            <span class="nav-icon">AN</span>
+            Analytics
+          </a>
+          <a href="./settings.html" class="nav-link active">
+            <span class="nav-icon">SE</span>
+            Settings
+          </a>
+          <button class="nav-link nav-button" id="logoutButton" type="button">
+            <span class="nav-icon">LO</span>
+            Logout
+          </button>
+        </nav>
+      </aside>
+
+      <div class="main-panel">
+        <header class="topbar glass-panel">
+          <div>
+            <p class="eyebrow">Workspace controls</p>
+            <h1>Settings</h1>
+          </div>
+          <div class="topbar-actions">
+            <button id="themeToggle" class="secondary-button" type="button">
+              Toggle Theme
+            </button>
+          </div>
+        </header>
+
+        <main class="content-grid">
+          <section class="panel-grid settings-grid">
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Appearance</p>
+                  <h2>Theme preference</h2>
+                </div>
+              </div>
+              <div class="settings-block">
+                <p>Switch between the premium dark theme and a clean light theme.</p>
+                <button id="settingsThemeToggle" class="primary-button" type="button">
+                  Change Theme
+                </button>
+              </div>
+            </article>
+
+            <article class="glass-panel section-card">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Profile</p>
+                  <h2>Admin account</h2>
+                </div>
+              </div>
+              <div class="profile-card">
+                <div class="avatar-circle">A</div>
+                <div>
+                  <h3>Admin User</h3>
+                  <p>Market Operations Lead</p>
+                </div>
+              </div>
+              <div class="profile-info">
+                <div class="insight-item">
+                  <span>Email</span>
+                  <strong>admin@stockvista.local</strong>
+                </div>
+                <div class="insight-item">
+                  <span>Workspace</span>
+                  <strong>Global Equities Desk</strong>
+                </div>
+                <div class="insight-item">
+                  <span>Status</span>
+                  <strong>Online</strong>
+                </div>
+              </div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

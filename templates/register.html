@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockVista | Create Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell">
+      <section class="auth-brand glass-panel">
+        <div class="brand-pill">Smart Stock Workspace</div>
+        <h1>Create your own StockVista account in one step.</h1>
+        <p>
+          Register a new user ID and password to start tracking portfolio data,
+          running live analysis, and saving your dashboard selections.
+        </p>
+
+        <div class="hero-chart glass-panel">
+          <svg viewBox="0 0 520 260" class="hero-chart-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="registerAreaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.04" />
+              </linearGradient>
+              <linearGradient id="registerLineStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#22c55e" />
+                <stop offset="50%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+            <g opacity="0.18">
+              <line x1="20" y1="40" x2="500" y2="40" />
+              <line x1="20" y1="90" x2="500" y2="90" />
+              <line x1="20" y1="140" x2="500" y2="140" />
+              <line x1="20" y1="190" x2="500" y2="190" />
+              <line x1="20" y1="240" x2="500" y2="240" />
+            </g>
+            <path d="M20 230 L92 208 L158 182 L222 164 L286 133 L350 108 L418 78 L500 46 L500 240 L20 240 Z" fill="url(#registerAreaFill)" />
+            <path d="M20 230 L92 208 L158 182 L222 164 L286 133 L350 108 L418 78 L500 46" fill="none" stroke="url(#registerLineStroke)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="418" cy="78" r="8" fill="#22c55e" />
+            <circle cx="500" cy="46" r="9" fill="#22c55e" />
+          </svg>
+          <div class="hero-chart-caption">
+            <span>Quick onboarding</span>
+            <strong>Create account and access all 15 tracked records</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-form-wrap glass-panel">
+        <div class="auth-header">
+          <span class="brand-pill brand-pill-small">StockVista</span>
+          <h2>Create Account</h2>
+          <p>Choose your own user ID and password to create a new account.</p>
+        </div>
+
+        <section class="auth-card">
+          <div class="auth-card-head">
+            <h3>Register User</h3>
+            <p>After registration, you will be logged in automatically.</p>
+          </div>
+
+          <form method="post" action="{{ url_for('register') }}" class="auth-form">
+            <label class="field">
+              <span>New User ID</span>
+              <input type="text" name="username" placeholder="Choose user ID" required />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input type="password" name="password" placeholder="Create password" required />
+            </label>
+
+            <label class="field">
+              <span>Confirm Password</span>
+              <input type="password" name="confirm_password" placeholder="Confirm password" required />
+            </label>
+
+            <button type="submit" class="secondary-button">Create Account</button>
+            <p class="form-message" aria-live="polite">{{ register_error or '' }}</p>
+          </form>
+
+          <div class="auth-link-row">
+            <span>Already have an account?</span>
+            <a class="auth-link" href="{{ url_for('index') }}">Go To Login</a>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
